@@ -1,0 +1,13 @@
+row(1..25).
+col(1..25).
+place(R,C, a) | place(R,C,b) | place(R,C, c) | place(R,C, d) |place(R,C, e) | 
+ place(R,C,f) | place(R,C, g) | place(R,C, h) | place(R,C, i) | place(R,C,j) | 
+  place(R,C, k) | place(R,C, l) |place(R,C, m) | 
+   place(R,C,n) | place(R,C, o) | place(R,C, p) | place(R,C, q) | place(R,C,r) | 
+    place(R,C,s) | place(R,C, t) | place(R,C, u) | place(R,C, v) | place(R,C,w) | 
+     place(R,C, x) | place(R,C, y) :- row(R), col(C).
+#show place/3.
+
+:- place(R1,C1, V1), place(R2,C2, V2), row(R), col(C), R1 = R2, C1 != C2, V1 = V2.
+:- place(R1,C1, V1), place(R2,C2, V2), row(R), col(C), R1 != R2, C1 = C2, V1 = V2.
+:- place(R1,C1,V), place(R2,C2,V), R1 != R2, C1 != C2, (R1 - 1)/5 = (R2 - 1)/5, (C1 - 1)/5 = (C2 - 1)/5.
